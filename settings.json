@@ -6,9 +6,9 @@
   "packages": [
     "npm:@gotgenes/pi-permission-system",
     "npm:@juicesharp/rpiv-web-tools",
-    "npm:@tintinweb/pi-subagents",
     "npm:@gotgenes/pi-anthropic-auth",
-    "npm:pi-subscription-meter"
+    "npm:pi-subscription-meter",
+    "npm:pi-subagents-lite"
   ],
   "defaultThinkingLevel": "medium",
   "defaultProvider": "anthropic",
@@ -23,7 +23,7 @@
   },
   "extensionChangelogVersions": {
     "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "99.99.99",
-    "{\"source\":\"npm:@tintinweb/pi-subagents\",\"scope\":\"user\"}": "99.99.0",
+    "{\"source\":\"npm:pi-subagents-lite\",\"scope\":\"user\"}": "99.99.0",
     "{\"source\":\"npm:@gotgenes/pi-anthropic-auth\",\"scope\":\"user\"}": "99.99.99"
   }
 }
