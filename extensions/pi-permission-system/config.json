@@ -48,11 +48,12 @@
     "external_directory_write": {
       "*": "ask",
       "/private/tmp": "allow",
-      "/tmp": "allow",
       "/private/tmp/*": "allow",
-      "/tmp/*": "allow",
       "/private/var/folders/*": "allow",
-      "/var/folders/*": "allow"
+      "/tmp": "allow",
+      "/tmp/*": "allow",
+      "/var/folders/*": "allow",
+      "~/.config/nvim/*": "allow"
     }
   }
 }
