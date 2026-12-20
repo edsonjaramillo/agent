@@ -26,6 +26,6 @@
     "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "99.99.99",
     "{\"source\":\"npm:pi-subagents-lite\",\"scope\":\"user\"}": "99.99.0",
     "{\"source\":\"npm:pi-subscription-meter\",\"scope\":\"user\"}": "99.99.0",
-    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0"
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "99.99.0"
   }
 }

@@ -1,5 +1,4 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "bun:test";
 
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
@@ -25,7 +24,7 @@ async function run(branch: object[]) {
       command = registered;
     },
   } as unknown as ExtensionAPI);
-  assert.ok(command);
+  if (!command) throw new Error("answers command was not registered");
   // Partial test double: the handler only uses getBranch and these UI methods.
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion
   await command.handler("", {
@@ -42,7 +41,7 @@ async function run(branch: object[]) {
   return { editor, notifications };
 }
 
-await test("finds questions before tool calls and subagent follow-ups", async () => {
+test("finds questions before tool calls and subagent follow-ups", async () => {
   const result = await run([
     assistant(text("❓ **Q2** - First?\n❓ Q5 - Second?")),
     assistant({ type: "toolCall", name: "Agent", id: "agent-1", arguments: {} }),
@@ -53,28 +52,26 @@ await test("finds questions before tool calls and subagent follow-ups", async ()
     { type: "custom", data: {} },
     assistant(text("The subagent finished.")),
   ]);
-  assert.equal(result.editor, "Q2. 1\nQ5. 1");
-  assert.deepEqual(result.notifications, []);
+  expect(result.editor).toBe("Q2. 1\nQ5. 1");
+  expect(result.notifications).toEqual([]);
 });
 
-await test("uses only the newest assistant response containing questions", async () => {
+test("uses only the newest assistant response containing questions", async () => {
   const result = await run([
     assistant(text("❓ Q1 - Older?")),
     assistant(text("❓ Q3 - Newer?"), { type: "toolCall", name: "Agent" }),
   ]);
-  assert.equal(result.editor, "Q3. 1");
+  expect(result.editor).toBe("Q3. 1");
 });
 
-await test("warns without changing the editor when no questions exist", async () => {
+test("warns without changing the editor when no questions exist", async () => {
   const result = await run([assistant(text("No questions here."))]);
-  assert.equal(result.editor, undefined);
-  const notification = result.notifications[0];
-  assert.ok(notification !== undefined);
-  assert.match(notification, /No matching/u);
+  expect(result.editor).toBeUndefined();
+  expect(result.notifications[0]).toMatch(/No matching/u);
 });
 
-await test("warns when there is no assistant response", async () => {
+test("warns when there is no assistant response", async () => {
   const result = await run([]);
-  assert.equal(result.editor, undefined);
-  assert.deepEqual(result.notifications, ["No previous assistant response found."]);
+  expect(result.editor).toBeUndefined();
+  expect(result.notifications).toEqual(["No previous assistant response found."]);
 });
