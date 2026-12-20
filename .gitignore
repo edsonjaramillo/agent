@@ -5,6 +5,7 @@ models-store.json
 # extensions
 node_modules
 npm
+pi-web-access/last-seen-version.json
 
 # private
 auth.json

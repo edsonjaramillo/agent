@@ -4,11 +4,11 @@
   "collapseChangelog": true,
   "theme": "dark",
   "packages": [
-    "npm:@gotgenes/pi-permission-system",
-    "npm:@juicesharp/rpiv-web-tools",
     "npm:@gotgenes/pi-anthropic-auth",
+    "npm:@gotgenes/pi-permission-system",
+    "npm:pi-subagents-lite",
     "npm:pi-subscription-meter",
-    "npm:pi-subagents-lite"
+    "npm:pi-web-access"
   ],
   "defaultThinkingLevel": "medium",
   "defaultProvider": "anthropic",
@@ -22,8 +22,10 @@
     "anthropicExtraUsage": false
   },
   "extensionChangelogVersions": {
+    "{\"source\":\"npm:@gotgenes/pi-anthropic-auth\",\"scope\":\"user\"}": "99.99.99",
     "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "99.99.99",
     "{\"source\":\"npm:pi-subagents-lite\",\"scope\":\"user\"}": "99.99.0",
-    "{\"source\":\"npm:@gotgenes/pi-anthropic-auth\",\"scope\":\"user\"}": "99.99.99"
+    "{\"source\":\"npm:pi-subscription-meter\",\"scope\":\"user\"}": "99.99.0",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0"
   }
 }
